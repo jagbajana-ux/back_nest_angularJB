@@ -19,7 +19,9 @@ import { User } from '../modules/users/entities/user.entity.js';
         username: config.get('USERNAME') || 'root',
         password: config.get('PASSWORD') || 'prueba',
         database: config.get('DATABASE'),
-        entities: [Categoria, User],
+        entities: [
+          __dirname + '/../**/*.entity{.ts,.js}'
+        ],
       }),
     }),
   ],
