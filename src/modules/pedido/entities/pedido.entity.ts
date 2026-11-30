@@ -1,6 +1,6 @@
-import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn, type  Relation } from "typeorm";
-import { Cliente } from "../../cliente/entities/cliente.entity.js";
-import { PedidoProducto } from "./pedidoproducto.entity.js";
+import { Cliente } from "../../cliente/entities/cliente.entity";
+import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "typeorm";
+import { PedidoProducto } from "./pedidoproducto.entity";
 
 @Entity('pedidos')
 export class Pedido {
@@ -19,6 +19,6 @@ export class Pedido {
     @ManyToOne(() => Cliente)
     cliente: Cliente;
 
-    @OneToMany('PedidoProducto', (pedprod: PedidoProducto) => pedprod.pedido)
-    pedidoProducto: Relation<PedidoProducto[]>;
+    @OneToMany(() => PedidoProducto, (pedprod) => pedprod.pedido)
+    pedidoProducto: PedidoProducto[];
 }

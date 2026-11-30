@@ -1,10 +1,10 @@
+import { User } from "../../users/entities/user.entity";
 import { Column, Entity, JoinTable, ManyToMany, PrimaryGeneratedColumn } from "typeorm";
-import { User } from "../../users/entities/user.entity.js";
 
 @Entity('roles')
 export class Role {
     @PrimaryGeneratedColumn()
-    id:number
+    id: number;
 
     @Column()
     nombre: string;
@@ -12,7 +12,7 @@ export class Role {
     @Column()
     detalle: string;
 
-    @ManyToMany(()=>User)
-    @JoinTable({name:'role_user'})
-    user:User[]
+    @ManyToMany(() => User)
+    @JoinTable({ name: 'role_user' })
+    users: User[];
 }

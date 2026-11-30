@@ -1,6 +1,6 @@
-import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn, type Relation } from "typeorm";
-import type { Categoria } from "../../categoria/entities/categoria.entity.js";
-import { PedidoProducto } from "../../pedido/entities/pedidoproducto.entity.js";
+import { PedidoProducto } from "../../pedido/entities/pedidoproducto.entity";
+import { Categoria } from "../../categoria/entities/categoria.entity";
+import { Column, Entity, ManyToOne, OneToMany, PrimaryGeneratedColumn } from "typeorm";
 
 @Entity('productos')
 export class Producto {
@@ -20,14 +20,14 @@ export class Producto {
     image: string;
 
     @Column()
-    description: string;
+    descripción: string;
 
     @Column()
     estado: boolean;
 
-    @ManyToOne('Categoria', (cat: Categoria) => cat.producto)
-    categoria: Relation<Categoria>;
+    @ManyToOne(() => Categoria, (cat) => cat.producto)
+    categoria: Categoria;
 
-    @OneToMany(()=>PedidoProducto,pedprod=>pedprod.producto)
-    pedidoProducto: Relation<PedidoProducto[]>;
+    @OneToMany(() => PedidoProducto, (pedprod) => pedprod.producto)
+    pedidoProducto: PedidoProducto[];
 }
